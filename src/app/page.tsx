@@ -16,9 +16,7 @@ export default function HomePage() {
         </h1>
 
         <p className="mt-4 max-w-2xl text-base text-zinc-600 md:text-lg">
-          Telas de login e cadastro responsivas, validação com Zod e React Hook
-          Form e listagem de usuários consumindo a API pública{" "}
-          <span className="font-semibold">randomuser.me</span>.
+          Bem-vindo — escolha uma opção para continuar.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">

@@ -32,22 +32,27 @@ function mapUser(raw: ApiUser): RandomUser {
   };
 }
 
-export async function listarUsuarios(
-  quantidade = 12,
+export async function getUsers(
+  count = 12,
   signal?: AbortSignal,
 ): Promise<RandomUser[]> {
   const params = new URLSearchParams({
-    results: String(quantidade),
+    results: String(count),
     nat: "br,us,gb,fr,de",
     inc: "login,name,email,location,picture",
   });
 
-  const response = await fetch(`${BASE_URL}/?${params}`, { signal });
+  try {
+    const response = await fetch(`${BASE_URL}/?${params}`, { signal });
 
-  if (!response.ok) {
-    throw new Error(`Falha ao buscar usuários (${response.status})`);
+    if (!response.ok) {
+      throw new Error(`Falha ao buscar usuários (${response.status})`);
+    }
+
+    const data: ApiResponse = await response.json();
+    return data.results.map(mapUser);
+  } catch (err) {
+    console.error(err);
+    throw err;
   }
-
-  const data: ApiResponse = await response.json();
-  return data.results.map(mapUser);
 }

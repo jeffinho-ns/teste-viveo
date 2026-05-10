@@ -8,8 +8,8 @@ import { Input } from "@/components/ui/Input";
 import { registerSchema, type RegisterFormData } from "@/lib/schemas";
 
 export function RegisterForm() {
-  const [mostrarSenha, setMostrarSenha] = useState(false);
-  const [sucesso, setSucesso] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   const {
     register,
@@ -28,19 +28,18 @@ export function RegisterForm() {
     mode: "onTouched",
   });
 
-  async function onSubmit(values: RegisterFormData) {
-    await new Promise((resolve) => setTimeout(resolve, 700));
+  function handleRegister(values: RegisterFormData) {
     console.log("Cadastro enviado:", values);
-    setSucesso(true);
+    setSuccess(true);
     reset();
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit(handleRegister)} noValidate className="flex flex-col gap-4">
       <Input
         label="Nome completo"
         autoComplete="name"
-        placeholder="Como devemos te chamar"
+        placeholder="Seu nome completo"
         error={errors.nome?.message}
         {...register("nome")}
       />
@@ -56,7 +55,7 @@ export function RegisterForm() {
 
       <Input
         label="Senha"
-        type={mostrarSenha ? "text" : "password"}
+        type={showPassword ? "text" : "password"}
         autoComplete="new-password"
         placeholder="Mínimo 8 caracteres"
         helper={
@@ -68,10 +67,10 @@ export function RegisterForm() {
         endAdornment={
           <button
             type="button"
-            onClick={() => setMostrarSenha((v) => !v)}
+            onClick={() => setShowPassword((v) => !v)}
             className="text-xs font-medium text-blue-600 hover:underline"
           >
-            {mostrarSenha ? "Ocultar" : "Mostrar"}
+            {showPassword ? "Ocultar" : "Mostrar"}
           </button>
         }
         {...register("senha")}
@@ -79,7 +78,7 @@ export function RegisterForm() {
 
       <Input
         label="Confirmar senha"
-        type={mostrarSenha ? "text" : "password"}
+        type={showPassword ? "text" : "password"}
         autoComplete="new-password"
         placeholder="Repita a senha"
         error={errors.confirmarSenha?.message}
@@ -102,9 +101,9 @@ export function RegisterForm() {
         {isSubmitting ? "Enviando..." : "Criar conta"}
       </Button>
 
-      {sucesso && (
+      {success && (
         <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
-          Cadastro concluído. Bem-vindo!
+          Conta criada com sucesso!
         </div>
       )}
     </form>

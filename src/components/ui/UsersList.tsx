@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { listarUsuarios, type RandomUser } from "@/services/users.service";
+import { getUsers, type RandomUser } from "@/services/users.service";
 
 export function UsersList() {
   const [usuarios, setUsuarios] = useState<RandomUser[]>([]);
@@ -14,7 +14,7 @@ export function UsersList() {
   useEffect(() => {
     const controller = new AbortController();
 
-    listarUsuarios(12, controller.signal)
+    getUsers(12, controller.signal)
       .then((dados) => {
         setUsuarios(dados);
         setErro(null);
